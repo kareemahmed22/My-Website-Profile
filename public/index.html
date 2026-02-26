@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kareem Ahmed | junior Node.js Backend Engineer Portfolio</title>
+    <meta name="description"
+        content="Professional portfolio of Kareem Ahmed, a junior Backend Engineer specializing in Node.js, Express, and MongoDB. Scalable systems, clean code, and robust APIs.">
+    <meta name="keywords"
+        content="Node.js, Backend Engineer, Web Development, Express.js, MongoDB, JavaScript, Portfolio">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body data-theme="dark">
+    <div class="preloader" id="preloader">
+        <div class="loader-spinner"></div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="logo" id="navLogo">Kareem.dev</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-right">
+                    <h1 id="heroHeadline">Kareem <span
+                            style="background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Ahmed</span>
+                    </h1>
+                    <p id="heroBio">Hi, I'm Kareem Ahmed. A junior Backend Engineer specializing in Node.js,
+                        architecting high-performance server-side solutions.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <a href="projects.html" class="btn btn-primary">View Projects</a>
+                        <a href="#" id="cvLink" target="_blank" class="btn btn-outline">Download CV</a>
+                    </div>
+                </div>
+                <div class="hero-image" data-aos="fade-up">
+                    <img src="profile.png" alt="Kareem Ahmed">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile" class="profile-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>The Engineer</h2>
+                <p>Passionate about clean code, robust architecture, and performance optimization.</p>
+            </div>
+            <div class="about-grid">
+                <div class="hero-image" style="height: 400px;" data-aos="fade-up">
+                    <img src="profile.png" alt="Kareem Ahmed" id="profileImg">
+                </div>
+                <div class="about-info" data-aos="fade-up">
+                    <h3 id="profileName">Kareem Ahmed</h3>
+                    <p id="profileTitle" style="font-size: 1.1rem; margin-bottom: 1.5rem;">Junior Backend Engineer |
+                        Node.js Specialist</p>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                        With over 1 years of experience in server-side development, I've had the privilege of
+                        building
+                        systems that handle millions of requests. I specialize in the Node.js ecosystem, focusing on
+                        microservices, API design, and database scalability. My goal is always to bridge the gap
+                        between
+                        complex logic and seamless user experience.
+                    </p>
+                    <div class="skill-grid">
+                        <div class="skill-item">Node.js</div>
+                        <div class="skill-item">Express.js</div>
+                        <div class="skill-item">MongoDB</div>
+                        <div class="skill-item">PostgreSQL</div>
+                        <div class="skill-item">Docker</div>
+                        <div class="skill-item">Redis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 0; text-align: center; border-top: 1px solid var(--card-border);">
+        <p>&copy; 2026 Kareem Ahmed. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="js/script.js" defer></script>
+    <script>
+        // Simple Intersection Observer for AOS
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('aos-animate');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

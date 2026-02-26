@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Kareem.dev</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-theme="dark">
+    <div class="preloader" id="preloader">
+        <div class="loader-spinner"></div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="logo">Admin.dev</div>
+            <ul class="nav-links">
+                <li><a href="index.html">View Site</a></li>
+                <li><a href="js/admin.js" style="display:none;"></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section style="margin-top: 80px;">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Project Management</h2>
+                <p>Deploy new architecture and systems to your portfolio.</p>
+            </div>
+
+            <div class="project-card" style="padding: 2.5rem; margin-bottom: 3rem;" data-aos="fade-up">
+                <h3>Profile Settings</h3>
+                <form id="profileForm" style="display: grid; gap: 1.5rem; margin-top: 2rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" value="Kareem Ahmed" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Professional Title</label>
+                            <input type="text" id="profileTitle" value="Senior Backend Engineer | Node.js Specialist"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bio (Short Introduction)</label>
+                        <textarea id="profileBio" rows="3" required></textarea>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>GitHub URL</label>
+                            <input type="url" id="githubUrl">
+                        </div>
+                        <div class="form-group">
+                            <label>LinkedIn URL</label>
+                            <input type="url" id="linkedinUrl">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>CV File (PDF)</label>
+                        <input type="file" id="cvFile" accept=".pdf" style="padding: 0.5rem; background: var(--glass);">
+                    </div>
+                    <button type="submit" class="btn btn-outline" id="saveProfileBtn">Save Profile Settings</button>
+                    <p id="profileStatus" style="text-align: center; margin-top: 1rem;"></p>
+                </form>
+            </div>
+
+            <div class="project-card" style="padding: 2.5rem; margin-bottom: 3rem;" data-aos="fade-up">
+                <h3 id="formTitle">Add New Project</h3>
+                <form id="adminForm" style="display: grid; gap: 1.5rem; margin-top: 2rem;">
+                    <input type="hidden" id="projectId">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="title" placeholder="e.g. Scalable Microservices" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Short Description (Grid View)</label>
+                        <textarea id="description" placeholder="Technical details and impact..." rows="2"
+                            required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Technical Breakdown (Details Page Content)</label>
+                        <textarea id="content"
+                            placeholder="Full technical explanation, architecture choices, challenges..."
+                            rows="6"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Technologies (comma separated)</label>
+                        <input type="text" id="technologies" placeholder="Node.js, Docker, Redis..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Hero Image</label>
+                        <input type="file" id="imageFile" accept="image/*"
+                            style="padding: 0.5rem; background: var(--glass);">
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Only select if you
+                            want to change the image.</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>GitHub</label>
+                            <input type="url" id="githubLink" placeholder="https://github.com/...">
+                        </div>
+                        <div class="form-group">
+                            <label>Live Demo</label>
+                            <input type="url" id="liveDemoLink" placeholder="https://...">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Deploy Project</button>
+                    <button type="button" class="btn btn-outline" id="cancelEdit"
+                        style="display:none; margin-top: 0.5rem;">Cancel Edit</button>
+                    <p id="adminStatus" style="text-align: center; margin-top: 1rem; font-weight: 600;"></p>
+                </form>
+            </div>
+
+            <div class="project-card" style="padding: 2.5rem;" data-aos="fade-up">
+                <h3>Manage Projects</h3>
+                <div style="overflow-x: auto; margin-top: 2rem;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--card-border);">
+                                <th style="padding: 1rem;">Title</th>
+                                <th style="padding: 1rem;">Stack</th>
+                                <th style="padding: 1rem; text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectList">
+                            <!-- Projects will be listed here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/admin.js"></script>
+    <script>
+        // Simple Intersection Observer for AOS
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('aos-animate');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
